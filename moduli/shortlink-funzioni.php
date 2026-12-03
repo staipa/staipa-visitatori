@@ -35,7 +35,8 @@ function staipa_vis_yourls_request($long_url, $api_url, $api_token) {
         return '';
     }
 
-    $response = wp_remote_post(esc_url_raw($api_url), array(
+    // wp_safe_remote_post: niente richieste verso indirizzi interni del server.
+    $response = wp_safe_remote_post(esc_url_raw($api_url), array(
         'timeout' => 4,
         'body'    => array(
             'signature' => $api_token,
@@ -141,16 +142,16 @@ function staipa_vis_yourls_home_shortlink($api_url, $api_token) {
 function staipa_vis_yourls_shortcode($atts) {
     $s = staipa_vis_yourls_settings();
 
+    // Indirizzo e token dell'API vengono SOLO dalle impostazioni: se si potessero scrivere nello
+    // shortcode, chi scrive un articolo potrebbe far mandare il token salvato a un suo server.
     $atts = shortcode_atts(array(
         'id'               => 0,
-        'yourls_api_url'   => $s['api_url'],
-        'yourls_api_token' => $s['api_token'],
         'cache_duration'   => $s['cache_duration'],
         'copy'             => 'false', // "true" aggiunge il pulsante Copia
     ), $atts, 'staipa_yourls_shortlink');
 
-    $api_url   = (string) $atts['yourls_api_url'];
-    $api_token = (string) $atts['yourls_api_token'];
+    $api_url   = (string) $s['api_url'];
+    $api_token = (string) $s['api_token'];
 
     // Quale contenuto: quello indicato, oppure la pagina che si sta guardando.
     $post_id = (int) $atts['id'];

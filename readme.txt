@@ -4,7 +4,7 @@ Tags: condivisione, yourls, popup, pride, copia
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,10 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'visitatori' );` spegne tutto, `defi
 4. Cancellando il vecchio YOURLS Shortlink si cancellano anche URL e token di YOURLS: reinseriscili nella scheda Shortlink YOURLS.
 
 == Changelog ==
+
+= 1.2 =
+* Sicurezza: lo shortcode del link breve non accetta più indirizzo e token dell'API YOURLS come attributi (si poteva far mandare il token a un altro server); la richiesta a YOURLS non può raggiungere indirizzi interni; il token non viene più mostrato nelle impostazioni.
+* Popup: l'immagine ha sempre un testo alternativo (nuovo campo "Descrizione dell'immagine", altrimenti il titolo): il lazy load di WP Fastest Cache toglieva l'alt vuoto.
 
 = 1.1 =
 * I colori di pulsanti, link breve e popup vengono dal tema (colore dei link), con le sue varianti più scura e più chiara; si possono forzare con "Colore principale".

@@ -36,9 +36,15 @@ class Staipa_Vis_Shortlink {
 		staipa_vis_yourls_shortlink( $post->ID, $s['api_url'], $s['api_token'], $s['cache_duration'] );
 	}
 
+	/** Token: campo vuoto = tieni quello salvato (il campo non mostra mai il valore). */
+	public static function pulisci_token( $v ) {
+		$v = sanitize_text_field( (string) $v );
+		return '' === $v ? (string) get_option( 'yourls_api_token', '' ) : $v;
+	}
+
 	public static function registra() {
 		register_setting( self::GROUP, 'yourls_api_url', array( 'sanitize_callback' => 'esc_url_raw' ) );
-		register_setting( self::GROUP, 'yourls_api_token', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+		register_setting( self::GROUP, 'yourls_api_token', array( 'sanitize_callback' => array( __CLASS__, 'pulisci_token' ) ) );
 		register_setting( self::GROUP, 'cache_duration', array( 'sanitize_callback' => 'absint' ) );
 	}
 
@@ -54,7 +60,7 @@ class Staipa_Vis_Shortlink {
 				</tr>
 				<tr>
 					<th scope="row"><label for="yourls_api_token">Token (signature)</label></th>
-					<td><input id="yourls_api_token" type="text" class="regular-text" name="yourls_api_token" value="<?php echo esc_attr( get_option( 'yourls_api_token' ) ); ?>" autocomplete="off" spellcheck="false"></td>
+					<td><input id="yourls_api_token" type="password" class="regular-text" name="yourls_api_token" value="" placeholder="<?php echo '' !== (string) get_option( 'yourls_api_token' ) ? esc_attr( 'Token salvato: lascia vuoto per mantenerlo' ) : ''; ?>" autocomplete="new-password" spellcheck="false"><p class="description">Per sicurezza il token salvato non viene mai mostrato. Per cambiarlo scrivi quello nuovo e salva.</p></td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="cache_duration">Rinnovo (secondi)</label></th>

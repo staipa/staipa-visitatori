@@ -23,6 +23,7 @@ class Staipa_Vis_Popup {
 			'titolo'      => '',
 			'testo'       => '',
 			'immagine'    => '',
+			'immagine_alt' => '',
 			'pulsante'    => '',
 			'link'        => '',
 			'nuova'       => 1,
@@ -96,6 +97,7 @@ class Staipa_Vis_Popup {
 				'titolo'   => $titolo,
 				'testo'    => $testo,
 				'immagine' => esc_url_raw( $p['immagine'] ?? '' ),
+				'immagine_alt' => sanitize_text_field( $p['immagine_alt'] ?? '' ),
 				'pulsante' => sanitize_text_field( $p['pulsante'] ?? '' ),
 				'link'     => esc_url_raw( $p['link'] ?? '' ),
 				'nuova'    => empty( $p['nuova'] ) ? 0 : 1,
@@ -175,7 +177,8 @@ class Staipa_Vis_Popup {
 	<div class="svp__box">
 		<button type="button" class="svp__x" aria-label="Chiudi">&times;</button>
 		<?php if ( '' !== $p['immagine'] ) : ?>
-			<img src="<?php echo esc_url( $p['immagine'] ); ?>" alt="" width="56" height="56" loading="lazy" decoding="async">
+			<?php // Alt mai vuoto: il lazy load di WP Fastest Cache toglie del tutto un alt="" e l'immagine risulta senza descrizione. ?>
+			<img src="<?php echo esc_url( $p['immagine'] ); ?>" alt="<?php echo esc_attr( '' !== ( $p['immagine_alt'] ?? '' ) ? $p['immagine_alt'] : ( '' !== $p['titolo'] ? $p['titolo'] : 'Icona' ) ); ?>" width="56" height="56" loading="lazy" decoding="async">
 		<?php endif; ?>
 		<?php if ( '' !== $p['titolo'] ) : ?>
 			<p id="<?php echo esc_attr( $dom ); ?>-t" class="svp__t"><?php echo esc_html( $p['titolo'] ); ?></p>
@@ -261,7 +264,8 @@ class Staipa_Vis_Popup {
 						<tr><th scope="row">Nome interno</th><td><input type="text" class="regular-text" name="<?php echo $f; ?>[nome]" value="<?php echo esc_attr( $p['nome'] ); ?>" placeholder="Es. Iscrizione Telegram"><p class="description">Solo per riconoscerlo qui; non compare sul sito.</p></td></tr>
 						<tr><th scope="row">Titolo</th><td><input type="text" class="regular-text" name="<?php echo $f; ?>[titolo]" value="<?php echo esc_attr( $p['titolo'] ); ?>"></td></tr>
 						<tr><th scope="row">Testo</th><td><textarea class="large-text" rows="3" name="<?php echo $f; ?>[testo]"><?php echo esc_textarea( $p['testo'] ); ?></textarea><p class="description">Puoi usare grassetto, corsivo e link in HTML.</p></td></tr>
-						<tr><th scope="row">Immagine</th><td><input type="url" class="large-text" name="<?php echo $f; ?>[immagine]" value="<?php echo esc_attr( $p['immagine'] ); ?>" placeholder="https://…"><p class="description">Indirizzo di un'immagine piccola (icona o logo), mostrata 56×56. Facoltativa.</p></td></tr>
+						<tr><th scope="row">Immagine</th><td><input type="url" class="large-text" name="<?php echo $f; ?>[immagine]" value="<?php echo esc_attr( $p['immagine'] ); ?>" placeholder="https://…"><p class="description">Indirizzo di un'immagine piccola (icona o logo), mostrata 56×56. Facoltativa.</p>
+							<p><label>Descrizione dell'immagine <input type="text" class="regular-text" name="<?php echo $f; ?>[immagine_alt]" value="<?php echo esc_attr( $p['immagine_alt'] ?? '' ); ?>" placeholder="es. Logo di Telegram"></label></p><p class="description">Testo alternativo per chi non vede l'immagine. Se vuoto, si usa il titolo del popup.</p></td></tr>
 						<tr><th scope="row">Pulsante</th><td><input type="text" name="<?php echo $f; ?>[pulsante]" value="<?php echo esc_attr( $p['pulsante'] ); ?>" placeholder="Testo del pulsante"> <input type="url" class="regular-text" name="<?php echo $f; ?>[link]" value="<?php echo esc_attr( $p['link'] ); ?>" placeholder="https://… (dove porta)"> <input type="text" size="9" name="<?php echo $f; ?>[colore]" value="<?php echo esc_attr( $p['colore'] ); ?>" placeholder="colore del sito" title="Vuoto = colore del sito; oppure un colore come #13689d">
 						<br><label><input type="checkbox" name="<?php echo $f; ?>[nuova]" value="1" <?php checked( $p['nuova'], 1 ); ?>> Apri il link in una nuova scheda</label></td></tr>
 						<tr><th scope="row">Tempi</th><td>Compare dopo <input type="number" min="0" max="600" style="width:5em" name="<?php echo $f; ?>[ritardo]" value="<?php echo esc_attr( $p['ritardo'] ); ?>"> secondi; chiuso o cliccato, non torna per <input type="number" min="0" max="3650" style="width:5em" name="<?php echo $f; ?>[giorni]" value="<?php echo esc_attr( $p['giorni'] ); ?>"> giorni.</td></tr>

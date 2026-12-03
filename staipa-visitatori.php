@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Staipa Visitatori
  * Description: Funzioni per chi visita il sito, ognuna con il suo interruttore: pulsanti di condivisione, shortlink YOURLS, striscia Pride, sottotitolo casuale, firma sul testo copiato e popup. Impostazioni e guida in Impostazioni → Staipa Visitatori.
- * Version: 1.1
+ * Version: 1.2
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
