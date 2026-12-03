@@ -4,7 +4,7 @@ Tags: condivisione, yourls, popup, pride, copia
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2
+Stable tag: 1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Funzioni per chi visita il sito, ognuna con il suo interruttore: condivisione, s
 
 == Description ==
 
-Ogni funzione è un modulo che si accende e si spegne in Impostazioni → Staipa Visitatori; quelli spenti non vengono caricati.
+Ogni funzione è un modulo che si accende e si spegne in Staipa → Visitatori; quelli spenti non vengono caricati.
 
 * **Pulsanti di condivisione**: senza script esterni né tracciamento. Shortcode `[staipa_share]`.
 * **Shortlink YOURLS**: link breve creato alla pubblicazione e conservato. Shortcode `[staipa_yourls_shortlink]`, anche con `id="123"` e `copy="true"`.
@@ -28,11 +28,14 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'visitatori' );` spegne tutto, `defi
 == Installation ==
 
 1. Carica e attiva il plugin: all'inizio tutti i moduli sono spenti.
-2. In Impostazioni → Staipa Visitatori accendi i moduli che ti servono e configurali nelle loro schede.
+2. In Staipa → Visitatori accendi i moduli che ti servono e configurali nelle loro schede.
 3. Se avevi i vecchi plugin separati (Share Buttons, YOURLS Shortlink, LGBTQ+ Banner, Random Tagline, CopyCopyright), disattivali: i moduli ne usano le stesse impostazioni. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo.
 4. Cancellando il vecchio YOURLS Shortlink si cancellano anche URL e token di YOURLS: reinseriscili nella scheda Shortlink YOURLS.
 
 == Changelog ==
+
+= 1.3 =
+* Le impostazioni sono nel menù **Staipa** della barra laterale dell'amministrazione (Staipa → …), che si apre su Staipa Git Updater. I vecchi indirizzi in Impostazioni e Strumenti portano alla pagina nuova; dopo il salvataggio compare di nuovo "Impostazioni salvate".
 
 = 1.2 =
 * Sicurezza: lo shortcode del link breve non accetta più indirizzo e token dell'API YOURLS come attributi (si poteva far mandare il token a un altro server); la richiesta a YOURLS non può raggiungere indirizzi interni; il token non viene più mostrato nelle impostazioni.

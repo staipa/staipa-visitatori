@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Staipa Visitatori
- * Description: Funzioni per chi visita il sito, ognuna con il suo interruttore: pulsanti di condivisione, shortlink YOURLS, striscia Pride, sottotitolo casuale, firma sul testo copiato e popup. Impostazioni e guida in Impostazioni → Staipa Visitatori.
- * Version: 1.2
+ * Description: Funzioni per chi visita il sito, ognuna con il suo interruttore: pulsanti di condivisione, shortlink YOURLS, striscia Pride, sottotitolo casuale, firma sul testo copiato e popup. Impostazioni e guida in Staipa → Visitatori.
+ * Version: 1.3
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -16,6 +16,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once __DIR__ . '/staipa-menu.php';
 
 define( 'STAIPA_VISITATORI_DIR', __DIR__ . '/moduli/' );
 
@@ -176,7 +178,7 @@ final class Staipa_Visitatori {
 	/* ------------------------------------------------------------------ */
 
 	public static function menu() {
-		add_options_page( 'Staipa Visitatori', 'Staipa Visitatori', 'manage_options', self::PAGE, array( __CLASS__, 'pagina' ) );
+		Staipa_Menu::pagina( 'Staipa Visitatori', 'Visitatori', 'manage_options', self::PAGE, array( __CLASS__, 'pagina' ), 40 );
 	}
 
 	public static function registra() {
@@ -209,7 +211,7 @@ final class Staipa_Visitatori {
 	}
 
 	public static function url( $tab = '' ) {
-		return admin_url( 'options-general.php?page=' . self::PAGE . ( '' !== $tab ? '&tab=' . $tab : '' ) );
+		return admin_url( 'admin.php?page=' . self::PAGE . ( '' !== $tab ? '&tab=' . $tab : '' ) );
 	}
 
 	public static function pagina() {

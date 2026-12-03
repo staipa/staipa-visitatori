@@ -13,7 +13,7 @@ Plugin WordPress che riunisce le funzioni pensate per chi visita il sito. Ogni f
 
 ## Come si usa
 
-*Impostazioni → Staipa Visitatori*: nella prima scheda accendi i moduli che ti servono; ogni modulo ha la sua scheda con impostazioni e guida.
+*Staipa → Visitatori*: nella prima scheda accendi i moduli che ti servono; ogni modulo ha la sua scheda con impostazioni e guida.
 
 **Colori**: pulsanti, link breve e popup prendono il colore dei link del tema (variabile `--wp--preset--color--text-link`), con una versione più scura per il testo bianco e una più chiara per gli sfondi. Si può forzare un colore con *Colore principale* nella prima scheda.
 
@@ -33,6 +33,10 @@ define( 'STAIPA_SPEGNI', 'visitatori/popup' );  // spegne un solo modulo
 ```
 
 Più voci separate da virgola; `tutti` spegne tutti i plugin Staipa.
+
+## Menù Staipa
+
+Le impostazioni sono nella voce **Staipa** della barra laterale dell'amministrazione, condivisa da tutti i plugin Staipa e aperta su Staipa Git Updater. Il menù è nel file `staipa-menu.php`, uguale in ogni plugin: vale la prima copia caricata. I vecchi indirizzi (Impostazioni → …, Strumenti → …) portano alla pagina nuova.
 
 ## Aggiornamenti
 
