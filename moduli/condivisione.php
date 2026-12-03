@@ -89,6 +89,11 @@ class Staipa_Vis_Condivisione {
         if (!is_singular($s['post_types']) || !in_the_loop() || !is_main_query()) {
             return $content;
         }
+        // Solo nel contenuto principale della pagina: non dentro elenchi di altri
+        // contenuti (eventi, pagine figlie...) che passano dallo stesso filtro.
+        if ((int) get_the_ID() !== (int) get_queried_object_id()) {
+            return $content;
+        }
         return $content . self::render();
     }
 
@@ -177,16 +182,16 @@ class Staipa_Vis_Condivisione {
 .staipa-share .ssb-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45em}
 .staipa-share .ssb-list li{margin:0;padding:0}
 .staipa-share .ssb-extra{display:none}.staipa-share.ssb-open .ssb-extra{display:block}
-.staipa-share .ssb-btn{display:inline-flex;align-items:center;gap:.45em;padding:.5em .9em;border:0;border-radius:8px;font-size:.88em;font-weight:600;line-height:1.2;text-decoration:none!important;background:#e8f1f7;color:#0f4f78!important;cursor:pointer;font-family:inherit;transition:background-color .15s,color .15s}
+.staipa-share .ssb-btn{display:inline-flex;align-items:center;gap:.45em;padding:.5em .9em;border:0;border-radius:8px;font-size:.88em;font-weight:600;line-height:1.2;text-decoration:none!important;background:var(--sv-chiaro);color:var(--sv-scuro)!important;cursor:pointer;font-family:inherit;transition:background-color .15s,color .15s}
 .staipa-share .ssb-btn svg{width:1.15em;height:1.15em;fill:currentColor;flex:none}
-.staipa-share .ssb-main{background:#13689d;color:#fff!important}
-.staipa-share .ssb-btn:hover,.staipa-share .ssb-btn:focus-visible{background:#13689d;color:#fff!important}
-.staipa-share .ssb-main:hover,.staipa-share .ssb-main:focus-visible{background:#0f4f78}
-.staipa-share .ssb-short{display:inline-flex;align-items:stretch;flex-wrap:wrap;max-width:100%;margin:.9em 0 1.4em;border:1.5px solid #cfe0ec;border-radius:10px;overflow:hidden;font-size:.9em;background:#fff}
-.staipa-share .ssb-sl-lab{padding:.5em .8em;color:#666;background:#fafafa;border-right:1px solid #cfe0ec}
-.staipa-share .ssb-short a{padding:.5em .8em;color:#13689d;font-weight:600;word-break:break-all;align-self:center;text-decoration:none}
-.staipa-share .ssb-copy{padding:.5em 1em;font:inherit;font-weight:600;color:#fff;background:#13689d;border:0;border-radius:0;cursor:pointer}
-.staipa-share .ssb-copy:hover{background:#0f4f78}
+.staipa-share .ssb-main{background:var(--sv-pieno);color:#fff!important}
+.staipa-share .ssb-btn:hover,.staipa-share .ssb-btn:focus-visible{background:var(--sv-pieno);color:#fff!important}
+.staipa-share .ssb-main:hover,.staipa-share .ssb-main:focus-visible{background:var(--sv-scuro)}
+.staipa-share .ssb-short{display:inline-flex;align-items:stretch;flex-wrap:wrap;max-width:100%;margin:.9em 0 1.4em;border:1.5px solid var(--sv-bordo);border-radius:10px;overflow:hidden;font-size:.9em;background:#fff}
+.staipa-share .ssb-sl-lab{padding:.5em .8em;color:#666;background:#fafafa;border-right:1px solid var(--sv-bordo)}
+.staipa-share .ssb-short a{padding:.5em .8em;color:var(--sv-pieno);font-weight:600;word-break:break-all;align-self:center;text-decoration:none}
+.staipa-share .ssb-copy{padding:.5em 1em;font:inherit;font-weight:600;color:#fff;background:var(--sv-pieno);border:0;border-radius:0;cursor:pointer}
+.staipa-share .ssb-copy:hover{background:var(--sv-scuro)}
 @media print{.staipa-share{display:none}}
 ');
     }

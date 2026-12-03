@@ -4,7 +4,7 @@ Tags: condivisione, yourls, popup, pride, copia
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,10 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'visitatori' );` spegne tutto, `defi
 4. Cancellando il vecchio YOURLS Shortlink si cancellano anche URL e token di YOURLS: reinseriscili nella scheda Shortlink YOURLS.
 
 == Changelog ==
+
+= 1.1 =
+* I colori di pulsanti, link breve e popup vengono dal tema (colore dei link), con le sue varianti più scura e più chiara; si possono forzare con "Colore principale".
+* Pulsanti di condivisione solo nel contenuto principale della pagina, non dentro elenchi di altri contenuti (es. eventi).
 
 = 1.0.1 =
 * Shortlink YOURLS: le funzioni hanno nomi propri e si caricano solo a modulo acceso, così il vecchio plugin si può attivare o cancellare senza errori.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Staipa Visitatori
  * Description: Funzioni per chi visita il sito, ognuna con il suo interruttore: pulsanti di condivisione, shortlink YOURLS, striscia Pride, sottotitolo casuale, firma sul testo copiato e popup. Impostazioni e guida in Impostazioni → Staipa Visitatori.
- * Version: 1.0.1
+ * Version: 1.1
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -81,6 +81,26 @@ final class Staipa_Visitatori {
 		add_action( 'admin_notices', array( __CLASS__, 'avviso_conflitti' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( __CLASS__, 'link_azioni' ) );
 		add_filter( 'plugin_row_meta', array( __CLASS__, 'link_meta' ), 10, 2 );
+		add_action( 'wp_head', array( __CLASS__, 'variabili_colore' ), 5 );
+	}
+
+	/**
+	 * Colori comuni a tutti i moduli, come variabili CSS. Di base vengono dal
+	 * tema (il colore dei link), così ogni sito ha i suoi senza configurare
+	 * nulla; si possono forzare con "Colore principale" nelle impostazioni.
+	 */
+	public static function variabili_colore() {
+		if ( self::spento() || ! self::accesi() ) {
+			return;
+		}
+		$o      = get_option( self::OPTION, array() );
+		$colore = is_array( $o ) && ! empty( $o['colore'] ) ? sanitize_hex_color( $o['colore'] ) : '';
+		$base   = $colore ? $colore : 'var(--wp--preset--color--text-link, #1982c4)';
+		echo '<style id="staipa-visitatori-colori">:root{--sv-accento:' . esc_html( $base ) . ';'
+			. '--sv-pieno:color-mix(in srgb,var(--sv-accento) 82%,#000);'
+			. '--sv-scuro:color-mix(in srgb,var(--sv-accento) 62%,#000);'
+			. '--sv-chiaro:color-mix(in srgb,var(--sv-accento) 11%,#fff);'
+			. '--sv-bordo:color-mix(in srgb,var(--sv-accento) 25%,#fff)}</style>' . "\n";
 	}
 
 	/**
@@ -181,7 +201,11 @@ final class Staipa_Visitatori {
 		if ( is_array( $valore ) && isset( $valore['moduli'] ) && is_array( $valore['moduli'] ) ) {
 			$moduli = array_values( array_intersect( array_map( 'sanitize_key', $valore['moduli'] ), array_keys( self::moduli() ) ) );
 		}
-		return array( 'moduli' => $moduli );
+		$colore = is_array( $valore ) && isset( $valore['colore'] ) ? sanitize_hex_color( trim( (string) $valore['colore'] ) ) : '';
+		return array(
+			'moduli' => $moduli,
+			'colore' => $colore ? $colore : '',
+		);
 	}
 
 	public static function url( $tab = '' ) {
@@ -245,6 +269,13 @@ final class Staipa_Visitatori {
 				<?php endforeach; ?>
 				</tbody>
 			</table>
+			<?php
+			$o_col = get_option( self::OPTION, array() );
+			$o_col = is_array( $o_col ) && ! empty( $o_col['colore'] ) ? $o_col['colore'] : '';
+			?>
+			<h2>Colore</h2>
+			<p><label>Colore principale: <input type="text" size="9" name="<?php echo esc_attr( self::OPTION ); ?>[colore]" value="<?php echo esc_attr( $o_col ); ?>" placeholder="#rrggbb"></label></p>
+			<p class="description">Lascialo vuoto per usare il colore dei link del tema (consigliato: cambia da solo con il sito). Pulsanti, link breve e popup ne usano una versione più scura per il testo bianco e una più chiara per gli sfondi.</p>
 			<?php submit_button( 'Salva' ); ?>
 		</form>
 		<h2 id="guida">Guida rapida</h2>

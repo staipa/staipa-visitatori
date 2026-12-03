@@ -15,6 +15,8 @@ Plugin WordPress che riunisce le funzioni pensate per chi visita il sito. Ogni f
 
 *Impostazioni → Staipa Visitatori*: nella prima scheda accendi i moduli che ti servono; ogni modulo ha la sua scheda con impostazioni e guida.
 
+**Colori**: pulsanti, link breve e popup prendono il colore dei link del tema (variabile `--wp--preset--color--text-link`), con una versione più scura per il testo bianco e una più chiara per gli sfondi. Si può forzare un colore con *Colore principale* nella prima scheda.
+
 ## Provenienza
 
 Sostituisce i plugin separati *Staipa Share Buttons*, *Staipa YOURLS Shortlink*, *Staipa LGBTQ+ Banner*, *Staipa Random Tagline* e *Staipa CopyCopyright*, di cui usa le stesse impostazioni e gli stessi shortcode: passando dai vecchi al nuovo non si perde nulla. Finché un vecchio plugin è attivo, il modulo corrispondente resta fermo (e un avviso lo segnala), così non compaiono doppioni.

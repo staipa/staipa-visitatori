@@ -32,7 +32,7 @@ class Staipa_Vis_Popup {
 			'includi'     => '',
 			'escludi'     => '',
 			'utenti'      => 'tutti',
-			'colore'      => '#13689d',
+			'colore'      => '', // vuoto = colore del sito
 			'memoria'     => '',
 		);
 	}
@@ -105,7 +105,7 @@ class Staipa_Vis_Popup {
 				'includi'  => self::ids( $p['includi'] ?? '' ),
 				'escludi'  => self::ids( $p['escludi'] ?? '' ),
 				'utenti'   => in_array( $p['utenti'] ?? '', array( 'tutti', 'ospiti' ), true ) ? $p['utenti'] : 'tutti',
-				'colore'   => $colore ? $colore : '#13689d',
+				'colore'   => $colore ? $colore : '',
 				'memoria'  => preg_replace( '/[^A-Za-z0-9_-]/', '', (string) ( $p['memoria'] ?? '' ) ),
 			);
 		}
@@ -184,7 +184,7 @@ class Staipa_Vis_Popup {
 			<div class="svp__testo"><?php echo wp_kses_post( wpautop( $p['testo'] ) ); ?></div>
 		<?php endif; ?>
 		<?php if ( '' !== $p['pulsante'] && '' !== $p['link'] ) : ?>
-			<a class="svp__b" style="background:<?php echo esc_attr( $p['colore'] ); ?>" href="<?php echo esc_url( $p['link'] ); ?>"<?php echo $p['nuova'] ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $p['pulsante'] ); ?></a>
+			<a class="svp__b"<?php echo '' !== $p['colore'] ? ' style="background:' . esc_attr( $p['colore'] ) . '"' : ''; ?> href="<?php echo esc_url( $p['link'] ); ?>"<?php echo $p['nuova'] ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $p['pulsante'] ); ?></a>
 		<?php endif; ?>
 	</div>
 </div>
@@ -198,7 +198,7 @@ class Staipa_Vis_Popup {
 .svp__box img{width:56px;height:56px;margin:0 auto 8px;display:block;object-fit:contain}
 .svp__t{font-size:1.3rem;font-weight:700;margin:0 0 8px}
 .svp__testo p{margin:0 0 16px;line-height:1.45}
-.svp__b{display:inline-block;color:#fff!important;text-decoration:none;padding:10px 22px;border-radius:999px;font-weight:600}
+.svp__b{display:inline-block;background:var(--sv-pieno,#13689d);color:#fff!important;text-decoration:none;padding:10px 22px;border-radius:999px;font-weight:600}
 .svp__b:hover,.svp__b:focus-visible{filter:brightness(.88)}
 .svp__x{position:absolute;top:6px;right:10px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#666;padding:4px}
 </style>
@@ -262,7 +262,7 @@ class Staipa_Vis_Popup {
 						<tr><th scope="row">Titolo</th><td><input type="text" class="regular-text" name="<?php echo $f; ?>[titolo]" value="<?php echo esc_attr( $p['titolo'] ); ?>"></td></tr>
 						<tr><th scope="row">Testo</th><td><textarea class="large-text" rows="3" name="<?php echo $f; ?>[testo]"><?php echo esc_textarea( $p['testo'] ); ?></textarea><p class="description">Puoi usare grassetto, corsivo e link in HTML.</p></td></tr>
 						<tr><th scope="row">Immagine</th><td><input type="url" class="large-text" name="<?php echo $f; ?>[immagine]" value="<?php echo esc_attr( $p['immagine'] ); ?>" placeholder="https://…"><p class="description">Indirizzo di un'immagine piccola (icona o logo), mostrata 56×56. Facoltativa.</p></td></tr>
-						<tr><th scope="row">Pulsante</th><td><input type="text" name="<?php echo $f; ?>[pulsante]" value="<?php echo esc_attr( $p['pulsante'] ); ?>" placeholder="Testo del pulsante"> <input type="url" class="regular-text" name="<?php echo $f; ?>[link]" value="<?php echo esc_attr( $p['link'] ); ?>" placeholder="https://… (dove porta)"> <input type="text" size="8" name="<?php echo $f; ?>[colore]" value="<?php echo esc_attr( $p['colore'] ); ?>" title="Colore (es. #13689d)">
+						<tr><th scope="row">Pulsante</th><td><input type="text" name="<?php echo $f; ?>[pulsante]" value="<?php echo esc_attr( $p['pulsante'] ); ?>" placeholder="Testo del pulsante"> <input type="url" class="regular-text" name="<?php echo $f; ?>[link]" value="<?php echo esc_attr( $p['link'] ); ?>" placeholder="https://… (dove porta)"> <input type="text" size="9" name="<?php echo $f; ?>[colore]" value="<?php echo esc_attr( $p['colore'] ); ?>" placeholder="colore del sito" title="Vuoto = colore del sito; oppure un colore come #13689d">
 						<br><label><input type="checkbox" name="<?php echo $f; ?>[nuova]" value="1" <?php checked( $p['nuova'], 1 ); ?>> Apri il link in una nuova scheda</label></td></tr>
 						<tr><th scope="row">Tempi</th><td>Compare dopo <input type="number" min="0" max="600" style="width:5em" name="<?php echo $f; ?>[ritardo]" value="<?php echo esc_attr( $p['ritardo'] ); ?>"> secondi; chiuso o cliccato, non torna per <input type="number" min="0" max="3650" style="width:5em" name="<?php echo $f; ?>[giorni]" value="<?php echo esc_attr( $p['giorni'] ); ?>"> giorni.</td></tr>
 						<tr><th scope="row">Dove</th><td><select name="<?php echo $f; ?>[dove]">
