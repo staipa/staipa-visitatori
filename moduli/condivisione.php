@@ -147,11 +147,14 @@ class Staipa_Vis_Condivisione {
         }
 
         $heading = $s['title'] !== '' ? '<p class="ssb-title">' . esc_html($s['title']) . '</p>' : '';
-        // Link breve dal plugin Staipa YOURLS Shortlink: riusa quello salvato nell'articolo.
+        // Link breve dal modulo Shortlink YOURLS: riusa quello salvato nell'articolo.
         $short = '';
-        if ($post->post_status === 'publish' && function_exists('staipa_get_yourls_shortlink') && function_exists('staipa_yourls_settings')) {
-            $cfg = staipa_yourls_settings();
-            $sl  = staipa_get_yourls_shortlink($post->ID, $cfg['api_url'], $cfg['api_token'], $cfg['cache_duration']);
+        // Modulo Shortlink YOURLS acceso (o, in alternativa, il vecchio plugin).
+        $fn_cfg = function_exists('staipa_vis_yourls_settings') ? 'staipa_vis_yourls_settings' : (function_exists('staipa_yourls_settings') ? 'staipa_yourls_settings' : '');
+        $fn_sl  = function_exists('staipa_vis_yourls_shortlink') ? 'staipa_vis_yourls_shortlink' : (function_exists('staipa_get_yourls_shortlink') ? 'staipa_get_yourls_shortlink' : '');
+        if ($post->post_status === 'publish' && $fn_cfg && $fn_sl) {
+            $cfg = $fn_cfg();
+            $sl  = $fn_sl($post->ID, $cfg['api_url'], $cfg['api_token'], $cfg['cache_duration']);
             if ($sl !== '') {
                 $short = '<p class="ssb-short"><span class="ssb-sl-lab">Link breve</span><a href="' . esc_url($sl) . '">' . esc_html(preg_replace('#^https?://#', '', $sl)) . '</a>'
                     . '<button type="button" class="ssb-copy" data-link="' . esc_attr($sl) . '" onclick="var b=this;if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.link).then(function(){b.textContent=\'Copiato\';setTimeout(function(){b.textContent=\'Copia\';},2000);});}">Copia</button></p>';

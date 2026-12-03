@@ -4,7 +4,7 @@ Tags: condivisione, yourls, popup, pride, copia
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'visitatori' );` spegne tutto, `defi
 4. Cancellando il vecchio YOURLS Shortlink si cancellano anche URL e token di YOURLS: reinseriscili nella scheda Shortlink YOURLS.
 
 == Changelog ==
+
+= 1.0.1 =
+* Shortlink YOURLS: le funzioni hanno nomi propri e si caricano solo a modulo acceso, così il vecchio plugin si può attivare o cancellare senza errori.
 
 = 1.0 =
 * Prima versione: riunisce Staipa Share Buttons 1.1, Staipa YOURLS Shortlink 1.6, Staipa LGBTQ+ Banner 3.3, Staipa Random Tagline 1.1 e Staipa CopyCopyright 1.1.1, e aggiunge il modulo PopUp (che sostituisce lo snippet del popup Telegram).
