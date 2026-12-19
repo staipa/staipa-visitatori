@@ -80,7 +80,6 @@ class Staipa_Vis_Copia {
 <script>
 (function(){
 var d = <?php echo wp_json_encode( $data ); ?>;
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 document.addEventListener('copy', function(e){
   var el = document.activeElement;
   if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
@@ -93,7 +92,16 @@ document.addEventListener('copy', function(e){
   var box = document.createElement('div');
   for (var i = 0; i < sel.rangeCount; i++) box.appendChild(sel.getRangeAt(i).cloneContents());
   e.clipboardData.setData('text/plain', text + '\n\n' + label + ' ' + link);
-  e.clipboardData.setData('text/html', box.innerHTML + '<br><br>' + esc(label) + ' <a href="' + esc(link) + '">' + esc(link) + '</a>');
+  // Firma costruita con il DOM: nel sorgente non resta un finto link che i crawler provano ad aprire.
+  var sign = document.createElement('div');
+  sign.appendChild(document.createElement('br'));
+  sign.appendChild(document.createElement('br'));
+  sign.appendChild(document.createTextNode(label + ' '));
+  var a = document.createElement('a');
+  a.setAttribute('href', link);
+  a.textContent = link;
+  sign.appendChild(a);
+  e.clipboardData.setData('text/html', box.innerHTML + sign.innerHTML);
   e.preventDefault();
 });
 })();
