@@ -4,7 +4,7 @@ Tags: condivisione, yourls, popup, pride, copia
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'visitatori' );` spegne tutto, `defi
 4. Cancellando il vecchio YOURLS Shortlink si cancellano anche URL e token di YOURLS: reinseriscili nella scheda Shortlink YOURLS.
 
 == Changelog ==
+
+= 1.3.2 =
+* Nessuna modifica funzionale: versione usata per verificare che dopo l'aggiornamento il plugin resti attivo (Staipa Git Updater 1.9).
 
 = 1.3.1 =
 * Firma di "copia": il link nella firma copiata ora è costruito senza scriverlo come testo nel codice della pagina, così Google non prova più ad aprire un indirizzo finto (segnalato come 404 in Search Console).
