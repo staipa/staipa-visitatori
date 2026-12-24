@@ -246,9 +246,9 @@ class Staipa_Vis_Popup {
 .svp__b{display:inline-block;border:0;font:inherit;cursor:pointer;background:var(--svp-c,var(--sv-pieno,#13689d));color:#fff!important;text-decoration:none;padding:10px 22px;border-radius:999px;font-weight:600}
 .svp__b:hover,.svp__b:focus-visible{filter:brightness(.88)}
 .svp__x{position:absolute;top:6px;right:10px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#666;padding:4px}
-.svp__box--g{padding:0;max-height:100%;overflow:auto;border-radius:16px;border-top:8px solid var(--svp-c,var(--sv-pieno,#13689d))}
-.svp__box--g img{width:100%;max-width:none;height:clamp(150px,calc(100vh - 245px),440px);margin:0;background:#e9e9ec;object-fit:cover;object-position:50% 40%}
-.svp__c{padding:18px 20px 22px}
+.svp__box--g{display:flex;flex-direction:column;padding:0;max-height:100%;overflow:auto;border-radius:16px;border-top:8px solid var(--svp-c,var(--sv-pieno,#13689d))}
+.svp__box--g img{width:100%;max-width:none;flex:0 1 auto;min-height:110px;height:clamp(110px,calc(100vh - 330px),340px);height:clamp(110px,calc(100svh - 330px),340px);margin:0;background:#e9e9ec;object-fit:cover;object-position:50% 40%}
+.svp__c{flex:none;padding:18px 20px 22px}
 .svp__box--g .svp__t{font-size:28px;line-height:1.2;color:var(--svp-c,var(--sv-pieno,#13689d))}
 .svp__box--g .svp__testo{font-size:18px}
 .svp__box--g .svp__x{top:10px;right:10px;width:40px;height:40px;padding:0;border-radius:50%;background:#fff;color:#222;font-size:26px;z-index:1}
