@@ -4,7 +4,7 @@ Tags: condivisione, yourls, popup, pride, copia
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.2
+Stable tag: 1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Ogni funzione è un modulo che si accende e si spegne in Staipa → Visitatori; 
 * **Striscia Pride**: colori della bandiera Progress Pride, ogni anno tra due date. Shortcode `[staipa_lgbtq_banner height="60px"]`.
 * **Sottotitolo casuale**: cambia nel browser un sottotitolo del sito con una frase presa a caso.
 * **Firma sul testo copiato**: chi copia un brano si ritrova in fondo nome del sito, titolo e link.
-* **PopUp**: uno o più popup con ritardo, pagine in cui compaiono e giorni prima di riproporli; anteprima per gli amministratori.
+* **PopUp**: uno o più popup con immagine piccola o grande, ritardo, periodo di validità, pagine in cui compaiono e tempo prima di riproporli; anteprima per gli amministratori.
 
 = Interruttore di emergenza =
 
@@ -33,6 +33,13 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'visitatori' );` spegne tutto, `defi
 4. Cancellando il vecchio YOURLS Shortlink si cancellano anche URL e token di YOURLS: reinseriscili nella scheda Shortlink YOURLS.
 
 == Changelog ==
+
+= 1.4 =
+* PopUp: durata della scomparsa in giorni, in ore oppure "fino al giorno dopo" (al massimo una volta al giorno).
+* PopUp: periodo di validità (dal, al), controllato nel browser e quindi valido anche nelle pagine in cache.
+* PopUp: opzione "sospendi gli altri popup" finché è attivo.
+* PopUp: immagine grande a tutta larghezza, in alternativa all'icona 56×56.
+* PopUp: il pulsante senza link ora compare e chiude il popup.
 
 = 1.3.2 =
 * Nessuna modifica funzionale: versione usata per verificare che dopo l'aggiornamento il plugin resti attivo (Staipa Git Updater 1.9).

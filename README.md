@@ -9,7 +9,7 @@ Plugin WordPress che riunisce le funzioni pensate per chi visita il sito. Ogni f
 | Striscia Pride | Striscia con i colori della bandiera Progress Pride, ogni anno tra due date | `[staipa_lgbtq_banner height="60px"]` |
 | Sottotitolo casuale | Sostituisce nel browser un sottotitolo del sito con una frase presa a caso | |
 | Firma sul testo copiato | Chi copia un brano si ritrova in fondo nome del sito, titolo e link | |
-| PopUp | Uno o più popup con ritardo, pagine in cui compaiono e giorni prima di riproporli | |
+| PopUp | Uno o più popup con immagine piccola o grande, ritardo, periodo (dal, al), pagine in cui compaiono, tempo prima di riproporli (giorni, ore o una volta al giorno) e sospensione degli altri popup | |
 
 ## Come si usa
 
