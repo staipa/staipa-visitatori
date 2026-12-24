@@ -4,7 +4,7 @@ Tags: condivisione, yourls, popup, pride, copia
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'visitatori' );` spegne tutto, `defi
 4. Cancellando il vecchio YOURLS Shortlink si cancellano anche URL e token di YOURLS: reinseriscili nella scheda Shortlink YOURLS.
 
 == Changelog ==
+
+= 1.4.1 =
+* PopUp: l'immagine si scarica subito, senza passare dal lazy load di WP Fastest Cache (che la mostrava molto dopo l'apertura), e il popup si apre quando è pronta, al massimo 5 secondi dopo il ritardo impostato.
 
 = 1.4 =
 * PopUp: durata della scomparsa in giorni, in ore oppure "fino al giorno dopo" (al massimo una volta al giorno).

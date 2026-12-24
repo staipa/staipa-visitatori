@@ -205,6 +205,8 @@ class Staipa_Vis_Popup {
 				'from'  => self::istante( $p['dal'] ),
 				'to'    => self::istante( $p['al'], 1 ),
 				'solo'  => ! empty( $p['solo'] ),
+				'img'   => esc_url_raw( $p['immagine'] ),
+				'alt'   => '' !== $p['immagine_alt'] ? $p['immagine_alt'] : ( '' !== $p['titolo'] ? $p['titolo'] : 'Icona' ),
 				'force' => ! empty( $p['anteprima'] ),
 			);
 			$grande = 'grande' === $p['formato'];
@@ -213,8 +215,8 @@ class Staipa_Vis_Popup {
 	<div class="svp__box<?php echo $grande ? ' svp__box--g' : ''; ?>"<?php echo '' !== $p['colore'] ? ' style="--svp-c:' . esc_attr( $p['colore'] ) . '"' : ''; ?>>
 		<button type="button" class="svp__x" aria-label="Chiudi">&times;</button>
 		<?php if ( '' !== $p['immagine'] ) : ?>
-			<?php // Alt mai vuoto: il lazy load di WP Fastest Cache toglie del tutto un alt="" e l'immagine risulta senza descrizione. ?>
-			<img src="<?php echo esc_url( $p['immagine'] ); ?>" alt="<?php echo esc_attr( '' !== ( $p['immagine_alt'] ?? '' ) ? $p['immagine_alt'] : ( '' !== $p['titolo'] ? $p['titolo'] : 'Icona' ) ); ?>" <?php echo $grande ? '' : 'width="56" height="56" '; ?>loading="lazy" decoding="async">
+			<?php // L'immagine la crea lo script: scritta qui, il lazy load di WP Fastest Cache la sostituirebbe con una vuota fino al primo scorrimento. ?>
+			<span class="svp__img" hidden></span>
 		<?php endif; ?>
 		<?php echo $grande ? '<div class="svp__c">' : ''; ?>
 		<?php if ( '' !== $p['titolo'] ) : ?>
@@ -245,7 +247,7 @@ class Staipa_Vis_Popup {
 .svp__b:hover,.svp__b:focus-visible{filter:brightness(.88)}
 .svp__x{position:absolute;top:6px;right:10px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#666;padding:4px}
 .svp__box--g{padding:0;max-height:100%;overflow:auto;border-radius:16px;border-top:8px solid var(--svp-c,var(--sv-pieno,#13689d))}
-.svp__box--g img{width:100%;max-width:none;height:clamp(150px,calc(100vh - 245px),440px);margin:0;object-fit:cover;object-position:50% 40%}
+.svp__box--g img{width:100%;max-width:none;height:clamp(150px,calc(100vh - 245px),440px);margin:0;background:#e9e9ec;object-fit:cover;object-position:50% 40%}
 .svp__c{padding:18px 20px 22px}
 .svp__box--g .svp__t{font-size:28px;line-height:1.2;color:var(--svp-c,var(--sv-pieno,#13689d))}
 .svp__box--g .svp__testo{font-size:18px}
@@ -279,12 +281,27 @@ class Staipa_Vis_Popup {
 		document.removeEventListener("keydown", esc);
 		if (!p.force) { try { localStorage.setItem(p.key, String(scadenza(p))); } catch (e) {} }
 	}
-	setTimeout(function () {
+	function mostra() {
+		if (aperto) { return; }
+		aperto = true;
 		d.hidden = false;
 		document.addEventListener("keydown", esc);
 		var x = d.querySelector(".svp__x");
 		if (x) { try { x.focus({ preventScroll: true }); } catch (e) {} }
-	}, p.delay);
+	}
+	// Il popup si apre passato il ritardo e con l'immagine pronta; se la rete è lenta si aspettano al massimo altri 5 secondi.
+	var aperto = false, tempo = false, pronta = true, posto = d.querySelector(".svp__img");
+	function prova() { if (tempo && pronta) { mostra(); } }
+	if (p.img && posto) {
+		pronta = false;
+		var im = new Image();
+		im.alt = p.alt;
+		im.onload = function () { pronta = true; prova(); };
+		im.onerror = function () { if (im.parentNode) { im.parentNode.removeChild(im); } pronta = true; prova(); };
+		im.src = p.img;
+		posto.parentNode.replaceChild(im, posto);
+	}
+	setTimeout(function () { tempo = true; prova(); setTimeout(mostra, 5000); }, p.delay);
 	d.addEventListener("click", function (e) {
 		if (e.target === d || e.target.closest(".svp__x") || e.target.closest(".svp__b")) { hide(); }
 	});
